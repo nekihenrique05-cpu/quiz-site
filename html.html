@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz jogos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>*Quiz de Conhecimentos Gerais*</h1>
+      <div class="question">
+        <h3>1) Qual é o planeta mais próximo do Sol?</h3>
+        <img src="https://static.nationalgeographicbrasil.com/files/styles/image_3200/public/sistema-solar-nasa.webp?w=1600&h=900" alt="Planetas do sistema solar">
+        <label><input type="radio" name="q1" value="errado"> Terra</label>
+        <label><input type="radio" name="q1" value="certo"> Mercúrio</label>
+        <label><input type="radio" name="q1" value="errado"> Marte</label>
+      </div>
+
+      <div class="question">
+        <h3>2) Quem pintou a Mona Lisa?</h3>
+        <img src="https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/dd02/live/695d7ac0-1129-11ef-b9d8-4f52aebe147d.jpg.webp" alt="Pintura da Mona Lisa">
+        <label><input type="radio" name="q2" value="certo"> Leonardo da Vinci</label>
+        <label><input type="radio" name="q2" value="errado"> Michelangelo</label>
+        <label><input type="radio" name="q2" value="errado"> Van Gogh</label>
+      </div>
+
+      <div class="question">
+        <h3>3) Qual é o maior oceano do planeta?</h3>
+        <img src="https://static.nationalgeographicbrasil.com/files/styles/image_3200/public/nationalgeographic2748409.jpg?w=1900&h=1423" alt="Imagem de oceano">
+        <label><input type="radio" name="q3" value="errado"> Atlântico</label>
+        <label><input type="radio" name="q3" value="certo"> Pacífico</label>
+        <label><input type="radio" name="q3" value="errado"> Índico</label>
+      </div>
+
+       <div class="question">
+        <h3>4) Qual é o formato do salgadinho Doritos? </h3>
+        <img src="https://www.shutterstock.com/image-photo/los-angeles-california-united-states-600nw-2544644539.jpg" alt="Imagem do doritos">
+        <label><input type="radio" name="q4" value="errado">Redondo.</label>
+        <label><input type="radio" name="q4" value="errado">Oval</label>
+        <label><input type="radio" name="q4" value="certo">Triangular. </label>
+       </div>
+
+       <div class="question">
+        <h3>5)  O sushi é um prato original de qual país? </h3>
+        <img src="https://www.diadepeixe.com.br/extranet/thumbnail/crop/550x360/Receita/shutterstock_2105735288_1746448515362.jpg" alt="Imagem">
+        <label><input type="radio" name="q5" value="errado">Tailândia.</label>
+        <label><input type="radio" name="q5" value="errado">China.</label>
+        <label><input type="radio" name="q5" value="certo">Japão.</label>
+        </div>
+
+      <button type="button" id="btnVerResultado">Ver Resultado</button>
+      <button type="button" id="btnResetar" class="hidden">Tentar Novamente</button>
+    </form>
+
+    <div id="resultado" class="resultado"></div>
+  </div>
+
+  <script>
+    const botaoVer = document.getElementById("btnVerResultado");
+    const botaoReset = document.getElementById("btnResetar");
+    const resultado = document.getElementById("resultado");
+    const perguntas = document.querySelectorAll(".question");
+
+    botaoVer.addEventListener("click", () => {
+      let pontuacao = 0;
+      perguntas.forEach(pergunta => {
+        const selecionado = pergunta.querySelector("input[type='radio']:checked");
+
+        pergunta.querySelectorAll("label").forEach(label => {
+          label.classList.remove("acerto", "erro");
+        });
+
+        if (selecionado) {
+          const labelSelecionado = selecionado.parentElement;
+          if (selecionado.value === "certo") {
+            pontuacao++;
+            labelSelecionado.classList.add("acerto");
+          } else {
+            labelSelecionado.classList.add("erro");
+          }
+        }
+      });
+
+      const total = perguntas.length;
+      resultado.innerHTML = `<h2>Você acertou ${pontuacao} de ${total} perguntas!</h2>`;
+      resultado.classList.add("mostrar");
+      resultado.style.background = pontuacao === total ? "#22bb33" : "#bb2222";
+
+      botaoVer.classList.add("hidden");
+      botaoReset.classList.remove("hidden");
+    });
+
+    botaoReset.addEventListener("click", () => {
+      document.querySelectorAll("input[type='radio']").forEach(input => input.checked = false);
+      document.querySelectorAll("label").forEach(label => label.classList.remove("acerto", "erro"));
+      resultado.classList.remove("mostrar");
+      botaoReset.classList.add("hidden");
+      botaoVer.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
